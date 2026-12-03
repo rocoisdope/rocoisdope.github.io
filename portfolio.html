@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ROCO · Edits, Characters & Channel Art</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@700&family=Archivo:wght@400;600;800&family=Permanent+Marker&display=swap" rel="stylesheet">
+<style>
+/* ============ EDIT THESE COLORS TO RETUNE THE WHOLE PAGE ============ */
+:root{
+  --maroon:#4a0912; --maroon2:#6b0f1c; --cream:#f4e07a; --red:#E62429;
+  --cyan:#00D2D3; --pink:#ff3d9a; --ink:#0F0F13; --paper:#F4EAD5; --gold:#F7B731;
+  --head:'Anton','Impact',sans-serif;
+  --tag:'Permanent Marker','Comic Sans MS',cursive;
+  --body:'Archivo','Helvetica Neue',Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--maroon);color:var(--cream);font-family:var(--body);line-height:1.5;overflow-x:hidden}
+/* halftone dots, Spider-Verse print texture */
+.dots{background-image:radial-gradient(rgba(0,0,0,.28) 22%,transparent 24%);background-size:14px 14px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+
+/* ---------- nav (your header) ---------- */
+nav{position:sticky;top:0;z-index:20;background:var(--ink) radial-gradient(rgba(255,255,255,.05) 1px,transparent 1.5px) 0 0/12px 12px;border-bottom:4px solid var(--paper)}
+nav .wrap{max-width:1400px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
+.logo{font-family:var(--tag);font-size:1.5rem;color:var(--paper);background:var(--red);padding:.15rem .75rem;border:3px solid var(--paper);text-decoration:none;transform:rotate(-2.5deg);box-shadow:4px 4px 0 var(--cyan);display:inline-block}
+nav ul{display:flex;gap:1.6rem;list-style:none;padding:0}
+nav ul a{font-family:var(--tag);font-size:1rem;color:var(--paper);text-decoration:none;padding:.25rem .6rem;border:2px solid transparent;transition:.15s;display:inline-block}
+nav ul a:hover{background:var(--gold);color:var(--ink);border-color:var(--ink);transform:rotate(2deg)}
+a{color:inherit}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-block;font-family:var(--tag);font-size:.95rem;text-transform:uppercase;text-decoration:none;background:var(--gold);color:var(--ink);padding:.65rem 1.4rem;border:3px solid var(--ink);
+  box-shadow:-3px 3px 0 var(--cyan),5px 5px 0 var(--red);transform:rotate(-1.5deg);transition:.15s}
+.btn:hover{transform:rotate(1.5deg) scale(1.04);background:#fff;box-shadow:4px -3px 0 var(--pink),6px 6px 0 var(--ink)}
+.btn.red{background:var(--red);color:#fff}
+.btn.ghost{background:var(--paper)}
+/* ---------- hero ---------- */
+.hero{position:relative;padding:70px 0 90px;overflow:hidden}
+.hero .dots{position:absolute;inset:0;opacity:.6;pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:center}
+.hello{font-family:var(--tag);font-size:1.5rem;color:var(--cyan);transform:rotate(-2deg);display:inline-block}
+h1{font-family:var(--tag);font-weight:400;font-size:clamp(3.4rem,10vw,7.6rem);line-height:1.02;text-transform:uppercase;margin:8px 0 18px;
+  /* Spider-Verse misregistration: offset colour ghosts behind the text */
+  text-shadow:-5px 0 var(--cyan),5px 0 var(--pink),9px 9px 0 var(--ink)}
+.hero p{max-width:46ch;font-size:1.1rem;margin-bottom:26px}
+.hero .row{display:flex;gap:16px;flex-wrap:wrap}
+.poster{position:relative;aspect-ratio:4/5;background:var(--cream);border:5px solid var(--ink);box-shadow:14px 14px 0 var(--red);transform:rotate(3deg);
+  display:grid;place-items:center;color:var(--maroon);text-align:center;font-family:var(--tag);font-size:1.5rem;padding:20px;overflow:hidden}
+.poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sticker{position:absolute;left:-30px;bottom:-30px;width:120px;height:120px;border-radius:50%;background:var(--red);color:#fff;border:4px solid var(--ink);
+  display:grid;place-items:center;font-family:var(--tag);font-size:1.05rem;text-align:center;transform:rotate(-14deg);z-index:2;line-height:1.1}
+
+/* ---------- marquee ---------- */
+.marquee{background:var(--cream);color:var(--maroon);border-block:5px solid var(--ink);overflow:hidden;white-space:nowrap;transform:rotate(-1.2deg);margin:-20px -20px 0;position:relative;z-index:3}
+.marquee div{display:inline-block;padding:12px 0;font-family:var(--head);font-size:1.7rem;letter-spacing:.05em;text-transform:uppercase;animation:slide 26s linear infinite}
+.marquee span{margin:0 18px}.marquee i{color:var(--red);font-style:normal}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* ---------- headings (same sticker look as the logo) ---------- */
+section{padding:80px 0 30px}
+h2{font-family:var(--tag);font-weight:400;font-size:clamp(1.9rem,5vw,3.4rem);line-height:1.1;text-transform:uppercase;display:inline-block;background:var(--red);color:var(--paper);
+  padding:.1em .45em;border:4px solid var(--paper);box-shadow:6px 6px 0 var(--cyan);transform:rotate(-1.6deg)}
+.sub{display:block;font-family:var(--tag);color:var(--cyan);font-size:1.25rem;margin-top:16px;transform:rotate(-1deg)}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:34px}
+.rate{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.price{font-family:var(--tag);font-size:1.15rem;background:var(--cream);color:var(--maroon);padding:2px 12px;border:3px solid var(--ink);transform:rotate(-3deg);display:inline-block}
+h3.label{font-family:var(--tag);font-weight:400;font-size:1.6rem;text-transform:uppercase;color:var(--cream);margin:50px 0 20px;display:flex;align-items:center;gap:14px}
+h3.label::after{content:"";flex:1;border-bottom:4px solid var(--paper)}
+
+/* art tiles: the work is the main event, so tiles are big and click to zoom */
+.tile{position:relative;border:4px solid var(--paper);background:#1A1A22 radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.5px) 0 0/10px 10px;box-shadow:8px 8px 0 var(--ink);
+  display:grid;place-items:center;text-align:center;overflow:hidden;font-family:var(--tag);color:var(--gold);font-size:1.3rem;cursor:zoom-in;transition:transform .15s}
+.tile:hover{transform:rotate(-.6deg) scale(1.01)}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mosaic{display:grid;grid-template-columns:2fr 1fr;grid-auto-rows:minmax(270px,1fr);gap:26px}
+.sheet-main{grid-row:span 2;min-height:560px}
+.mosaic .tile:nth-child(2){box-shadow:8px 8px 0 var(--cyan)}.mosaic .tile:nth-child(3){box-shadow:8px 8px 0 var(--pink)}
+.thumbs{display:grid;grid-template-columns:repeat(2,1fr);gap:26px}
+.thumbs .tile{aspect-ratio:16/9}
+.thumbs .tile:nth-child(odd){box-shadow:8px 8px 0 var(--red)}
+
+/* videos */
+.vid{border:4px solid var(--paper);background:var(--ink);box-shadow:-6px 6px 0 var(--cyan),10px 10px 0 var(--red)}
+.frame{aspect-ratio:16/9;background:#000;position:relative;display:grid;place-items:center;font-family:var(--tag);color:var(--gold);font-size:1.3rem;text-align:center;padding:10px}
+.frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.cap{padding:14px 18px 18px}
+.cap h3{font-family:var(--tag);font-weight:400;font-size:1.4rem;text-transform:uppercase}
+.cap p{font-size:.92rem;opacity:.88}
+.reel2{display:grid;grid-template-columns:repeat(2,1fr);gap:30px;margin-top:34px}
+.reel2 .vid{box-shadow:8px 8px 0 var(--pink)}.reel2 .vid:nth-child(2){box-shadow:8px 8px 0 var(--cyan)}
+
+/* animated elements: one panel, 2x2 polaroids */
+.panelwrap{background:var(--paper) radial-gradient(rgba(15,15,19,.08) 1px,transparent 0) 0 0/12px 12px;border:4px solid var(--ink);padding:3rem 2.6rem;box-shadow:-6px 6px 0 var(--cyan),10px 10px 0 var(--ink)}
+.pgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:2.6rem 2.2rem}
+.polaroid{background:#fff;border:3px solid var(--ink);padding:20px 20px 12px;box-shadow:7px 7px 0 var(--ink);transition:transform .18s;color:var(--ink)}
+.polaroid:nth-child(1){transform:rotate(-1.4deg)}.polaroid:nth-child(2){transform:rotate(1deg)}.polaroid:nth-child(3){transform:rotate(-.9deg)}.polaroid:nth-child(4){transform:rotate(1.3deg)}
+.polaroid:hover{transform:rotate(0) scale(1.02)}
+.pstage{position:relative;aspect-ratio:16/10;background:#121317 radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.5px) 0 0/8px 8px;display:grid;place-items:center;overflow:hidden;transform:rotate(.8deg);color:var(--gold);font-family:var(--tag);font-size:1.4rem}
+.polaroid:nth-child(even) .pstage{transform:rotate(-.6deg)}
+.pstage img,.pstage video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.polaroid h3{font-family:'Oswald','Anton',sans-serif;font-weight:700;text-transform:uppercase;text-align:center;font-size:1.4rem;margin:16px 0 8px}
+
+/* zoom viewer */
+#lb{position:fixed;inset:0;background:rgba(15,15,19,.93);display:grid;place-items:center;z-index:50;padding:20px;cursor:zoom-out}
+#lb[hidden]{display:none}
+#lb img{max-width:100%;max-height:100%;border:4px solid var(--paper);box-shadow:10px 10px 0 var(--cyan)}
+
+/* ---------- pricing ---------- */
+.menu{background:var(--cream);color:var(--maroon);border:5px solid var(--ink);box-shadow:12px 12px 0 var(--red);padding:30px;transform:rotate(-.6deg)}
+.menu h2{margin-bottom:14px}
+.menu .note{font-family:var(--tag);color:var(--red);font-size:1.2rem;margin-bottom:22px;display:block}
+.rows{display:grid;grid-template-columns:1fr 1fr;gap:6px 50px}
+.row2{display:flex;align-items:baseline;gap:8px;padding:10px 0}
+.row2 b{font-family:var(--head);font-weight:400;font-size:1.35rem;text-transform:uppercase}
+.row2 .dotline{flex:1;border-bottom:3px dotted var(--maroon);opacity:.45}
+.row2 .amt{font-family:var(--tag);font-size:1.3rem}
+.row2 small{display:block;font-size:.8rem;opacity:.75}
+
+/* ---------- socials + contact ---------- */
+.socials{display:flex;flex-wrap:wrap;gap:16px;margin-top:10px}
+.cta{margin-top:70px;background:var(--ink);border:5px solid var(--cream);text-align:center;padding:60px 22px;position:relative;overflow:hidden}
+.cta .dots{position:absolute;inset:0;opacity:.5}
+.cta>*{position:relative}
+.cta h2{margin-bottom:26px}
+.cta p{max-width:50ch;margin:0 auto 26px}
+.cta .socials{justify-content:center}
+footer{padding:36px 0 50px;text-align:center;font-size:.85rem;opacity:.7}
+
+/* ---------- responsive ---------- */
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.poster{max-width:380px;margin:20px auto 0}.mosaic,.reel2,.rows{grid-template-columns:1fr}.sheet-main{grid-row:auto;min-height:420px}nav ul{gap:6px;flex-wrap:wrap}}
+@media(max-width:560px){.thumbs,.pgrid{grid-template-columns:1fr}.panelwrap{padding:1.6rem 1.1rem}}
+@media(prefers-reduced-motion:reduce){.marquee div{animation:none}html{scroll-behavior:auto}.btn,.tile,.polaroid{transition:none}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top">roco studios</a>
+    <ul>
+      <li><a href="#edits">01. Edits</a></li>
+      <li><a href="#art">02. Character Sheets</a></li>
+      <li><a href="#elements">03. Channel Elements</a></li>
+    </ul>
+    <a class="btn" href="#contact">Hit me up!</a>
+  </div>
+</nav>
+<!-- BULLETIN STRIP -->
+<div style="background:#D92B2B; color:#F3E9D2; border-top:3px solid #141416; border-bottom:3px solid #141416; padding:10px 0; overflow:hidden; white-space:nowrap; font-family:'Oswald',sans-serif; font-weight:700; text-transform:uppercase; letter-spacing:2px; font-size:0.95rem;">
+  <div style="display:inline-block; animation:bulletinScroll 18s linear infinite;">
+    Thumbnails ✦ Character design ✦ Channel animation ✦ Video editing ✦ Thumbnails ✦ Character design ✦ Channel animation ✦ Video editing ✦ Thumbnails ✦ Character design ✦ Channel animation ✦ Video editing ✦ Thumbnails ✦ Character design ✦ Channel animation ✦ Video editing ✦
+  </div>
+</div>
+<style>
+  @keyframes bulletinScroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+</style>
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="top">
+  <div class="dots"></div>
+  <div class="wrap">
+    <div>
+      <span class="hello">yo, I’m</span>
+      <h1>roco</h1>
+      <p>I'm a jack of all trades i can Edit, design and animate your characters,<br> 
+      I make Thumbnails that get clicked, edits that keep people watching, and characters that represent your vibes.</p>
+      <div class="row">
+        <a class="btn" href="#skills">See what I do</a>
+        <a class="btn ghost" href="#contact">Say hi</a>
+      </div>
+    </div>
+    <div class="poster">
+      <!-- Swap this for your best character art: <img src="images/hero.png" alt="..."> -->
+      <span>[ your best chibi art goes here ]</span>
+      <div class="sticker">100%<br>Human<br>studio</div>
+    </div>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true">
+  <div>
+    <span>Thumbnails</span><i>✦</i><span>Character design</span><i>✦</i><span>Channel animation</span><i>✦</i><span>Video editing</span><i>✦</i>
+    <span>Thumbnails</span><i>✦</i><span>Character design</span><i>✦</i><span>Channel animation</span><i>✦</i><span>Video editing</span><i>✦</i>
+    <span>Thumbnails</span><i>✦</i><span>Character design</span><i>✦</i><span>Channel animation</span><i>✦</i><span>Video editing</span><i>✦</i>
+    <span>Thumbnails</span><i>✦</i><span>Character design</span><i>✦</i><span>Channel animation</span><i>✦</i><span>Video editing</span><i>✦</i>
+  </div>
+</div>
+
+<main class="wrap">
+
+<!-- HOW TO ADD YOUR WORK: inside any tile or frame, replace the [ placeholder ] span with
+     <img src="images/yourfile.png" alt="describe it"> (images click to zoom),
+     or for GIFs <img src="images/x.gif"> / <video src="images/x.mp4" autoplay loop muted playsinline></video>,
+     or for videos <iframe src="https://www.youtube.com/embed/VIDEO_ID" allowfullscreen></iframe> -->
+
+<section id="edits">
+  <div class="sec-head">
+    <div><h2>Video edits</h2><span class="sub">Commentary · Talking head · Video essays · Gaming</span></div>
+    <div class="rate"><span class="price">from $25/min</span><a class="btn" href="#prices">Price sheet</a></div>
+  </div>
+  <div class="vid">
+    <div class="frame">[ featured edit: street fighter ]</div>
+    <div class="cap"><h3>commentary</h3><p>character animation, B-roll, timing and pacing that match the delivery.</p></div>
+  </div>
+  <div class="reel2">
+    <div class="vid"><div class="frame">[ talking head ]</div><div class="cap"><h3>Talking head</h3><p>clean editing, motion graphics, B-roll and info pop-ups.</p></div></div>
+    <div class="vid"><div class="frame">[ video essay ]</div><div class="cap"><h3>Video essay</h3><p>Film clips, motion graphics and pacing for movie analysis that holds attention.</p></div></div>
+    <div class="reel2">
+        <div class="vid"><div class="frame">[anime edits ]</div><div class="cap"><h3>anime edits</h3><p> fast paced satisfying cuts with the right music, captions and effects</p></div></div>
+        <div class="vid"><div class="frame">[ video essay ]</div><div class="cap"><h3>Video essay 2</h3><p>Film clips, motion graphics and pacing for movie analysis that holds attention.</p></div></div>
+        </div>
+  </div>
+  
+</section>
+<section id="elements">
+  <div class="sec-head">
+    <div><h2>motion graphics</h2><span class="sub">info pop-ups · graphs · keyframing </span></div>
+  </div>
+  <div class="panelwrap">
+    <div class="pgrid">
+        <figure class="polaroid"><div class="pstage"><span>[GIF #1]</span></div><h3></h3></figure>
+        <figure class="polaroid"><div class="pstage"><span>[GIF #2]</span></div><h3></h3></figure>
+        <figure class="polaroid"><div class="pstage"><span>[GIF #3]</span></div><h3></h3></figure>
+        <figure class="polaroid"><div class="pstage"><span>[GIF #4]</span></div><h3></h3></figure>
+    </div>
+  </div>
+</section>
+
+<section id="art">
+  <div class="sec-head">
+    <div><h2>Characters &amp; thumbnails</h2><span class="sub">Click any piece to zoom in</span></div>
+    <div class="rate"><span class="price">sheet from $80</span><span class="price">thumbnail from $10</span><a class="btn" href="#prices">Price sheet</a></div>
+  </div>
+  <h3 class="label">Character sheets</h3>
+  <div class="mosaic">
+    <div class="tile sheet-main"><span>[ main chibi character sheet ]</span></div>
+    <div class="tile"><span>[ expressions ]</span></div>
+    <div class="tile"><span>[ poses ]</span></div>
+  </div>
+  <h3 class="label">Thumbnails</h3>
+  <div class="thumbs">
+    <div class="tile"><span>[ thumbnail #1 ]</span></div><div class="tile"><span>[ thumbnail #2 ]</span></div><div class="tile"><span>[ thumbnail #3 ]</span></div><div class="tile"><span>[ thumbnail #4 ]</span></div>
+  </div>
+</section>
+
+<section id="elements">
+  <div class="sec-head">
+    <div><h2>Channel elements</h2><span class="sub">Looping GIFs · Intro stingers · Pop-up alerts</span></div>
+    <div class="rate"><span class="price">from $25</span><a class="btn" href="#prices">Price sheet</a></div>
+  </div>
+  <div class="panelwrap">
+    <div class="pgrid">
+        <figure class="polaroid"><div class="pstage"><span>[GIF #1]</span></div><h3>Intros</h3></figure>
+        <figure class="polaroid"><div class="pstage"><span>[GIF #2]</span></div><h3>Warnings</h3></figure>
+        <figure class="polaroid"><div class="pstage"><span>[GIF #3]</span></div><h3>segments</h3></figure>
+        <figure class="polaroid"><div class="pstage"><span>[GIF #4]</span></div><h3>Animated end card</h3></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRICE SHEET ================= -->
+<section id="prices">
+  <div class="menu">
+    <h2>Price sheet</h2>
+    <span class="note">starting prices. Final quote depends on length and detail.</span>
+    <div class="rows">
+      <div class="row2"><div><b>Thumbnail</b><small>1 revision included</small></div><span class="dotline"></span><span class="amt">$XX</span></div>
+      <div class="row2"><div><b>Chibi sheet</b><small>Expressions + palette</small></div><span class="dotline"></span><span class="amt">$XX</span></div>
+      <div class="row2"><div><b>Talking head edit</b><small>Per finished minute</small></div><span class="dotline"></span><span class="amt">$XX</span></div>
+      <div class="row2"><div><b>Animated element</b><small>Intro, button or lower third</small></div><span class="dotline"></span><span class="amt">$XX</span></div>
+      <div class="row2"><div><b>PNGtuber / essay edit</b><small>Per finished minute</small></div><span class="dotline"></span><span class="amt">$XX</span></div>
+      <div class="row2"><div><b>Full channel kit</b><small>Thumbnails + character + animations</small></div><span class="dotline"></span><span class="amt">$XX</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact" style="padding-top:20px">
+  <div class="cta">
+    <div class="dots"></div>
+    <h2>Let’s make<br>something Dope</h2>
+    <p>Tell me about your channel and what you’re stuck on. I’ll reply with a quote and a plan.</p>
+    <div class="socials">
+      <!-- Replace every # with your real links -->
+      <a class="btn red" href="mailto:you@example.com">Email me</a>
+      <a class="btn" href="#">YouTube</a>
+      <a class="btn" href="#">Instagram</a>
+      <a class="btn" href="#">Discord</a>
+      <a class="btn" href="#">Ko-fi / Commissions</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<div id="lb" hidden><img alt=""></div>
+<script>
+const lb=document.getElementById('lb');
+document.querySelectorAll('.tile').forEach(t=>t.addEventListener('click',()=>{const i=t.querySelector('img');if(!i)return;lb.querySelector('img').src=i.src;lb.hidden=false}));
+lb.addEventListener('click',()=>lb.hidden=true);
+addEventListener('keydown',e=>{if(e.key==='Escape')lb.hidden=true});
+</script>
+
+<footer>© 2026 Roco. dope af.</footer>
+
+</body>
+</html>
